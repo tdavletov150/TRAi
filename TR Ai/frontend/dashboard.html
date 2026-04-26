@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>TR Ai V2 Dashboard</h1>
+
+<input id="prompt" placeholder="prompt">
+
+<button onclick="img()">Image</button>
+<button onclick="vid()">Video</button>
+
+<div id="out"></div>
+
+<script>
+const token = localStorage.getItem("token");
+
+async function img(){
+  const res = await fetch("http://localhost:3000/image",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":token
+    },
+    body:JSON.stringify({prompt:prompt.value})
+  });
+
+  const data = await res.json();
+  out.innerHTML = `<img src="${data.url}" width="300">`;
+}
+
+async function vid(){
+  const res = await fetch("http://localhost:3000/video",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":token
+    },
+    body:JSON.stringify({prompt:prompt.value})
+  });
+
+  const data = await res.json();
+  out.innerHTML = `<video src="${data.url}" controls width="300"></video>`;
+}
+</script>
+
+</body>
+</html>
